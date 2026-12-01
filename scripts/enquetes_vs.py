@@ -338,6 +338,7 @@ input[type=range]{padding:0;accent-color:var(--red);width:180px}
 .chk{display:flex!important;align-items:center;gap:8px;font-weight:500!important;color:var(--ink)!important;font-size:15px!important;padding-bottom:9px}
 .chk input{accent-color:var(--red)}
 #err{color:var(--red);font-size:14px}
+.stale{margin:10px 0 0;padding:8px 12px;border-left:4px solid #d9a400;background:light-dark(#fff8e1,#2b2410);border-radius:0 8px 8px 0;font-size:14px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-top:1px solid var(--line)}
 #map{height:calc(100vh - 0px);position:sticky;top:0}
 main{padding:8px max(3vw,16px) 40px}
@@ -406,6 +407,7 @@ small{color:var(--mut)}.foot{color:var(--mut);font-size:13px;margin-top:24px}
  <div class="lng" role="group" aria-label="Langue / Sprache / Lingua"><button type="button" data-l="fr" lang="fr">FR</button><button type="button" data-l="de" lang="de">DE</button><button type="button" data-l="it" lang="it">IT</button></div>
  <h1 id="h1">Mises à l'enquête</h1>
  <div class="sub" id="sub"></div>
+ <p class="stale" id="stale" role="status" hidden></p>
  <div class="ctl">
   <div class="fld"><label for="home" data-i18n="home">Autour de</label><div class="acw"><input id="home" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hl" autocomplete="off" spellcheck="false" placeholder="Commune ou NPA" data-i18n-ph="ph_home"><button id="gps" type="button" title="Utiliser ma position" aria-label="Utiliser ma position" data-i18n-title="gps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button><ul id="hl" role="listbox" aria-label="Communes" hidden></ul></div></div>
   <label><span id="rl"></span><input type="range" id="r" min="1" max="10" step="1"></label>
@@ -461,7 +463,7 @@ small{color:var(--mut)}.foot{color:var(--mut);font-size:13px;margin-top:24px}
 const DATA=__DATA__, CFG=__CFG__, COMMUNES=__COMMUNES__;
 // ---------- Traductions de l'interface (FR / DE / IT) ----------
 const I18N={
-fr:{title:'Mises à l’enquête',home:'Autour de',ph_home:'Commune ou NPA',gps:'Utiliser ma position',radius:'Rayon : {0} km',search:'Rechercher',ph_search:'Commune, mot-clé, parcelle, requérant…',canton:'Canton',type:'Type',all:'Tous',late:'Inclure les délais échus',lang:'Langue',
+fr:{stale:'Source momentanément indisponible : {0}. Les avis affichés pour ce canton sont ceux du dernier import réussi ; les autres cantons sont à jour.',stale_one:'{0} (données du {1})',title:'Mises à l’enquête',home:'Autour de',ph_home:'Commune ou NPA',gps:'Utiliser ma position',radius:'Rayon : {0} km',search:'Rechercher',ph_search:'Commune, mot-clé, parcelle, requérant…',canton:'Canton',type:'Type',all:'Tous',late:'Inclure les délais échus',lang:'Langue',
  h1:(n,r)=>n+' mise'+(n>1?'s':'')+' à l’enquête à moins de '+r+' km',sub:'Autour de {0} · {1} avis ({2}) des {3} derniers jours',empty:'Aucune mise à l’enquête ne correspond dans ce rayon.',
  late_b:'échu',last:'dernier jour',left:'J-{0}',running:'en cours',nature:'Nature',camac:'N° CAMAC',dossier:'N° dossier',parcelle:'Parcelle',zone:'Zone',derog:'Dérogations',req:'Requérant',lieu:'Lieu',
  b_opp:'Faire opposition',b_obs:'Faire des observations',contact:'Contacter la commune',period:'du {0} au {1}',period_to:'jusqu’au {0}',
@@ -479,7 +481,7 @@ fr:{title:'Mises à l’enquête',home:'Autour de',ph_home:'Commune ou NPA',gps:
  h_consult:'Avant d’écrire, consultez le dossier auprès de l’administration communale ({0}){1}.',h_online:', ou en ligne (lien de l’avis)',h_ec:', ou en ligne sur eConstruction',h_print:'Générez la lettre, imprimez-la (ou enregistrez-la en PDF) et signez-la à la main.',h_send:'Envoyez-la de préférence en recommandé à : {0}.',h_ecdep:'Ou déposez-la en PDF sur eConstruction (n° {0}) : il faut alors une signature électronique qualifiée et une identité vérifiée. ',h_lang:'La lettre est rédigée en {0}, la langue de l’avis officiel.',
  lname:{fr:'français',de:'allemand'},
  foot:'Sources : VS Bulletin officiel du Valais ; BE Feuille officielle du canton de Berne (avis en français) ; VD CAMAC, géodonnées de l’État de Vaud ; GE SITG ; FR moteur de recherche de l’État de Fribourg ; NE SITN ; JU Journal officiel (PDF). Généré le {0} (avis des {1} derniers jours). Les liens ouvrent l’avis ou le dossier officiel : seule la publication officielle fait foi. GE : la date de publication dans la FAO n’est pas fournie ; le délai d’observations est de 30 jours dès cette publication.'},
-de:{title:'Öffentliche Auflagen',home:'Rund um',ph_home:'Gemeinde oder PLZ',gps:'Meinen Standort verwenden',radius:'Umkreis: {0} km',search:'Suchen',ph_search:'Gemeinde, Stichwort, Parzelle, Gesuchsteller…',canton:'Kanton',type:'Art',all:'Alle',late:'Abgelaufene Fristen anzeigen',lang:'Sprache',
+de:{stale:'Quelle vorübergehend nicht verfügbar: {0}. Für diesen Kanton werden die Publikationen des letzten erfolgreichen Imports angezeigt; die übrigen Kantone sind aktuell.',stale_one:'{0} (Daten vom {1})',title:'Öffentliche Auflagen',home:'Rund um',ph_home:'Gemeinde oder PLZ',gps:'Meinen Standort verwenden',radius:'Umkreis: {0} km',search:'Suchen',ph_search:'Gemeinde, Stichwort, Parzelle, Gesuchsteller…',canton:'Kanton',type:'Art',all:'Alle',late:'Abgelaufene Fristen anzeigen',lang:'Sprache',
  h1:(n,r)=>n+' '+(n===1?'Auflage':'Auflagen')+' im Umkreis von '+r+' km',sub:'Rund um {0} · {1} Publikationen ({2}) der letzten {3} Tage',empty:'Keine Auflage in diesem Umkreis.',
  late_b:'abgelaufen',last:'letzter Tag',left:'noch {0} T.',running:'laufend',nature:'Art der Arbeiten',camac:'CAMAC-Nr.',dossier:'Dossier-Nr.',parcelle:'Parzelle',zone:'Zone',derog:'Ausnahmen',req:'Gesuchsteller',lieu:'Ort',
  b_opp:'Einsprache erheben',b_obs:'Bemerkungen einreichen',contact:'Gemeinde kontaktieren',period:'vom {0} bis {1}',period_to:'bis {0}',
@@ -497,7 +499,7 @@ de:{title:'Öffentliche Auflagen',home:'Rund um',ph_home:'Gemeinde oder PLZ',gps
  h_consult:'Sehen Sie das Dossier vorher bei der Gemeindeverwaltung ein ({0}){1}.',h_online:' oder online (Link der Publikation)',h_ec:' oder online auf eConstruction',h_print:'Erstellen Sie den Brief, drucken Sie ihn aus (oder speichern Sie ihn als PDF) und unterschreiben Sie ihn von Hand.',h_send:'Senden Sie ihn vorzugsweise eingeschrieben an: {0}.',h_ecdep:'Oder reichen Sie ihn als PDF auf eConstruction ein (Nr. {0}): Dazu sind eine qualifizierte elektronische Signatur und eine verifizierte Identität nötig. ',h_lang:'Der Brief ist auf {0} verfasst, in der Sprache der amtlichen Publikation.',
  lname:{fr:'Französisch',de:'Deutsch'},
  foot:'Quellen: VS Amtsblatt des Kantons Wallis; BE Amtsblatt des Kantons Bern (französischsprachige Publikationen); VD CAMAC, Geodaten des Kantons Waadt; GE SITG; FR Suchmaschine des Staates Freiburg; NE SITN; JU Journal officiel (PDF). Erstellt am {0} (Publikationen der letzten {1} Tage). Die Links öffnen die amtliche Publikation oder das Dossier: Massgebend ist allein die amtliche Publikation. GE: Das Publikationsdatum in der FAO ist nicht verfügbar; die Frist für Bemerkungen beträgt 30 Tage ab dieser Publikation.'},
-it:{title:'Pubblicazioni edilizie',home:'Intorno a',ph_home:'Comune o NPA',gps:'Usa la mia posizione',radius:'Raggio: {0} km',search:'Cerca',ph_search:'Comune, parola chiave, particella, richiedente…',canton:'Cantone',type:'Tipo',all:'Tutti',late:'Includi termini scaduti',lang:'Lingua',
+it:{stale:'Fonte temporaneamente non disponibile: {0}. Per questo cantone sono mostrati gli avvisi dell’ultima importazione riuscita; gli altri cantoni sono aggiornati.',stale_one:'{0} (dati del {1})',title:'Pubblicazioni edilizie',home:'Intorno a',ph_home:'Comune o NPA',gps:'Usa la mia posizione',radius:'Raggio: {0} km',search:'Cerca',ph_search:'Comune, parola chiave, particella, richiedente…',canton:'Cantone',type:'Tipo',all:'Tutti',late:'Includi termini scaduti',lang:'Lingua',
  h1:(n,r)=>n+' '+(n===1?'pubblicazione':'pubblicazioni')+' entro '+r+' km',sub:'Intorno a {0} · {1} avvisi ({2}) degli ultimi {3} giorni',empty:'Nessuna pubblicazione in questo raggio.',
  late_b:'scaduto',last:'ultimo giorno',left:'ancora {0} g.',running:'in corso',nature:'Natura dei lavori',camac:'N. CAMAC',dossier:'N. incarto',parcelle:'Particella',zone:'Zona',derog:'Deroghe',req:'Richiedente',lieu:'Luogo',
  b_opp:'Fare opposizione',b_obs:'Inviare osservazioni',contact:'Contattare il comune',period:'dal {0} al {1}',period_to:'fino al {0}',
@@ -824,7 +826,9 @@ function applyStatic(){
  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=T(e.dataset.i18nPh));
  document.querySelectorAll('[data-i18n-title]').forEach(e=>{e.title=T(e.dataset.i18nTitle);e.setAttribute('aria-label',e.title);});
  [...$('#t').options].forEach(o=>{if(o.value)o.textContent=TT(o.value);});
- $('#foot').textContent=T('foot',CFG.generated,CFG.jours);document.title=T('title')+' – Suisse romande';
+ $('#foot').textContent=T('foot',CFG.generated,CFG.jours);
+ const st=Object.entries(CFG.stale||{});$('#stale').hidden=!st.length;
+ if(st.length)$('#stale').textContent='⚠ '+T('stale',st.map(([k,d])=>T('stale_one',k,fmtY.format(pd(d)))).join(', '));document.title=T('title')+' – Suisse romande';
  me.setTooltipContent(T('ref'));
  document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===LANG)));
 }
@@ -892,14 +896,14 @@ def communes_info(items):
     return out
 
 
-def render(items, home, args, generated, cantons=("VS",)):
+def render(items, home, args, generated, cantons=("VS",), maj=None, stale=None):
     data = [{k: it.get(k) for k in ("id", "canton", "numero", "type", "titre", "projet", "date", "debut", "fin_delai",
                                      "commune", "parcelle", "zone", "derogations", "requerant", "econstruction",
                                      "nature", "camac", "statut", "coords_exactes", "lat", "lon", "url", "contact", "bfs",
                                      "lieu", "consultation", "langue")
              if it.get(k) not in (None, "")}
             for it in items if it.get("lat") is not None]
-    cfg = {"home": list(home), "rayon": min(10, max(1, int(round(args.rayon)) or 2)), "jours": args.jours, "econstruction": ECONSTRUCTION_URL, "cantons": list(cantons), "generated": generated,
+    cfg = {"home": list(home), "rayon": min(10, max(1, int(round(args.rayon)) or 2)), "jours": args.jours, "econstruction": ECONSTRUCTION_URL, "cantons": list(cantons), "generated": generated, "maj": maj or {}, "stale": stale or {},
            "today": dt.date.today().isoformat()}
     js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
     return (TEMPLATE.replace("__DATA__", js(data)).replace("__CFG__", js(cfg))
@@ -1393,6 +1397,20 @@ def main():
                "GE": lambda: collect_ge(start, today), "FR": lambda: collect_fr(a, start, today),
                "NE": lambda: collect_ne(start, today), "JU": lambda: collect_ju(start, today),
                "BE": lambda: collect_be(a, start, today)}
+    # page précédente : sert de repli si une source est indisponible aujourd'hui
+    prev_items, prev_cfg = [], {}
+    try:
+        with open(a.out, encoding="utf-8") as f:
+            old = f.read()
+        prev_items = json.loads(re.search(r"const DATA=(\[.*?\]), CFG=", old, re.S).group(1))
+        prev_cfg = json.loads(re.search(r"CFG=(\{.*?\}), COMMUNES=", old, re.S).group(1))
+    except (OSError, AttributeError, ValueError):
+        pass
+    prev_gen = (prev_cfg.get("generated") or "")[:10]
+    prev_gen = (dt.datetime.strptime(prev_gen, "%d.%m.%Y").date().isoformat()
+                if re.match(r"\d\d\.\d\d\.\d{4}", prev_gen) else "")
+    maj, stale = {}, {}
+
     items, ok = [], []
     for c in cantons:
         if c not in sources:
@@ -1403,8 +1421,16 @@ def main():
             print(f"→ {c} : {len(got)} avis")
             items.extend(got)
             ok.append(c)
+            maj[c] = today.isoformat()
         except Exception as e:  # une source en panne ne bloque pas les autres
             print(f"  ! {c} indisponible : {e}")
+            depuis = (prev_cfg.get("maj") or {}).get(c) or prev_gen
+            old_c = [dict(i, delai=i.get("fin_delai") or "") for i in prev_items if i.get("canton") == c
+                     and (not i.get("fin_delai") or i["fin_delai"] >= start.isoformat())]
+            if old_c and depuis:
+                print(f"::warning::{c} indisponible ; {len(old_c)} avis repris de la page précédente (données du {depuis})")
+                items.extend(old_c)
+                maj[c], stale[c] = depuis, depuis
     _save_cache()
     if not ok:
         sys.exit("Aucune source disponible.")
@@ -1435,14 +1461,15 @@ def main():
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
-        f.write(render(items, home, a, dt.datetime.now().strftime("%d.%m.%Y %H:%M"), ok))
+        f.write(render(items, home, a, dt.datetime.now().strftime("%d.%m.%Y %H:%M"),
+                       [c for c in cantons if c in maj], maj, stale))
     if a.json:
         with open(a.json, "w", encoding="utf-8") as f:
             json.dump(proches, f, ensure_ascii=False, indent=2)
-    par = ", ".join(f"{c} {sum(1 for i in items if i['canton'] == c)}" for c in ok)
+    par = ", ".join(f"{c} {sum(1 for i in items if i['canton'] == c)}{' (repli)' if c in stale else ''}" for c in maj)
     print(f"✓ {len(proches)} avis à moins de {a.rayon:g} km ({len(items)} au total : {par}) → {os.path.abspath(a.out)}")
-    if len(ok) < len([c for c in cantons if c in sources]):
-        sys.exit(2)  # une source a manqué : échec volontaire, la page de la veille reste en ligne
+    if len(maj) < len([c for c in cantons if c in sources]):
+        sys.exit(2)  # une source a manqué sans repli possible : échec volontaire, la page de la veille reste en ligne
 
 
 if __name__ == "__main__":
