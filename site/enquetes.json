@@ -30,7 +30,7 @@
     "url": "https://www.bulletin-officiel.vs.ch/#!/search/publications/detail/88e3b3aa-f5bc-4653-a2a7-73474e5e1c1c",
     "canton": "VS",
     "fin_delai": "2026-12-14",
-    "jours_restants": 4,
+    "jours_restants": 3,
     "distance": 0.22837712615075093
   },
   {
@@ -64,7 +64,7 @@
     "url": "https://www.bulletin-officiel.vs.ch/#!/search/publications/detail/a3b6592c-f1c8-485b-9063-51b1b64753f8",
     "canton": "VS",
     "fin_delai": "2026-12-14",
-    "jours_restants": 4,
+    "jours_restants": 3,
     "distance": 0.2899108442905719
   },
   {
@@ -98,7 +98,7 @@
     "url": "https://www.bulletin-officiel.vs.ch/#!/search/publications/detail/bc982709-7527-4896-88b3-051f8a630782",
     "canton": "VS",
     "fin_delai": "2027-01-04",
-    "jours_restants": 25,
+    "jours_restants": 24,
     "distance": 0.3255972484775977
   },
   {
@@ -132,7 +132,7 @@
     "url": "https://www.bulletin-officiel.vs.ch/#!/search/publications/detail/e86a1f81-a983-4ff1-8c5e-c574521eb0b4",
     "canton": "VS",
     "fin_delai": "2027-01-04",
-    "jours_restants": 25,
+    "jours_restants": 24,
     "distance": 0.5369459518015639
   },
   {
@@ -166,7 +166,7 @@
     "url": "https://www.bulletin-officiel.vs.ch/#!/search/publications/detail/a0379d69-cf8f-43b2-b902-9266d8a29728",
     "canton": "VS",
     "fin_delai": "2026-12-07",
-    "jours_restants": -3,
+    "jours_restants": -4,
     "distance": 0.6576277032085659
   },
   {
@@ -200,7 +200,7 @@
     "url": "https://www.bulletin-officiel.vs.ch/#!/search/publications/detail/e4850376-08f5-43f9-aa66-677987ee7e21",
     "canton": "VS",
     "fin_delai": "2026-12-21",
-    "jours_restants": 11,
+    "jours_restants": 10,
     "distance": 0.7238703329258303
   },
   {
@@ -234,7 +234,41 @@
     "url": "https://www.bulletin-officiel.vs.ch/#!/search/publications/detail/1584fb81-213c-49e3-bc46-b1a3a63537c6",
     "canton": "VS",
     "fin_delai": "2027-01-04",
-    "jours_restants": 25,
+    "jours_restants": 24,
     "distance": 0.9395301606731605
+  },
+  {
+    "id": "e4139614-ac6c-48f2-9429-b8b8f7973189",
+    "numero": "BA-VS05-0000025319",
+    "langue": "fr",
+    "type": "Autorisation de construire",
+    "titre": "Demande d’autorisation de construire - Transformation intérieure du bâtiment existant, modification des ouvertures en façade, Collonges",
+    "projet": "Transformation intérieure du bâtiment existant, modification des ouvertures en façade",
+    "date": "2026-12-11",
+    "delai": "2027-01-11",
+    "delai_libelle": "Délai de mise à disposition",
+    "commune": "Collonges",
+    "office": "Commune de Collonges",
+    "npa": "1903",
+    "parcelle": "Parcelle 847, No Folio 7, Lieu-dit Au Village, Parcelle 846, No Folio 7, Lieu-dit Au Village",
+    "zone": "zone village",
+    "derogations": "",
+    "requerant": "Rieser Valorisation SA",
+    "proprietaire": "B-Technologies Sàrl, Christian Jules Robert DARBELLAY",
+    "auteur": "Romain Pellissier, EPIC Architecture Sàrl",
+    "econstruction": "a92ed902",
+    "bfs": "6211",
+    "ro_bfs": "6211",
+    "ro_nom": "Commune de Collonges",
+    "ro_adresse": "Rue Sainte-Anne 5, 1903 Collonges",
+    "contact": "Administration communale de Collonges\nRue Ste-Anne 5\n1903 Collonges",
+    "coords_exactes": true,
+    "lat": 46.17082492968203,
+    "lon": 7.03452564579198,
+    "url": "https://www.bulletin-officiel.vs.ch/#!/search/publications/detail/e4139614-ac6c-48f2-9429-b8b8f7973189",
+    "canton": "VS",
+    "fin_delai": "2027-01-11",
+    "jours_restants": 31,
+    "distance": 1.1042188307693839
   }
 ]
